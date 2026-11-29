@@ -1,4 +1,5 @@
 {
-  "_note": "Banner Age canlı ayarları. grants: ülke değiştirme hakları. Her id bir kez verilir; season yazılırsa yalnız o sezon geçerlidir. Yeni hak vermek için listeye yeni bir id ekle (ör. {\"id\": \"bizden-hak-1\"}).",
+  "_note": "Banner Age canlı ayarları. grants: ülke değiştirme hakları. Her id bir kez verilir; season yazılırsa yalnız o sezon geçerlidir. Yeni hak vermek için listeye yeni bir id ekle (ör. {\"id\": \"bizden-hak-1\"}). season: sezon takvimi (4 hafta + 3 gün hazırlık; 2. sezon 29 Kasım'da açıldı, 27 Aralık'ta biter). Eski sürümler de bu takvimi okur.",
+  "season": { "start": "2026-10-26T15:00:00Z", "prepH": 72, "weeks": 4 },
   "grants": []
 }
