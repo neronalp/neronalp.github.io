@@ -71,6 +71,13 @@
                 <p class="tip-muted" style="margin-top: 14px;" data-en="Swapland is run by members of the millix foundation. This page never sees your payment; amounts are reference estimates from Swapland.">Swapland, millix vakfı üyelerince işletilir. Bu sayfa ödemeni görmez; tutarlar Swapland'den alınan tahmini değerlerdir.</p>
             </div>
 
+            <div class="glass-panel" style="padding: 28px; margin-bottom: 24px;" id="usdcCard">
+                <h2 style="font-size: 18px; color: #fff; margin-bottom: 6px;" data-en="Already have crypto? Send USDC">Kripton zaten var mı? USDC gönder</h2>
+                <p class="tip-muted" data-en="From MetaMask, Binance or any wallet, with no extra form. Send &lt;b&gt;only USDC on the Polygon network&lt;/b&gt;: other coins or networks are lost.">MetaMask, Binance ya da herhangi bir cüzdandan, ek form olmadan. <b>Sadece Polygon ağında USDC</b> gönder: başka coin ya da ağ kaybolur.</p>
+                <div class="tip-addr"><code id="usdcAddr">0x1Aa4Cea9F6427427cD1A82fC6c7f30410113e6e8</code><button type="button" class="btn-pill" id="usdcCopy" style="cursor:pointer; font:inherit;" data-en="Copy">Kopyala</button></div>
+                <p class="tip-muted"><span class="card-badge">USDC · Polygon</span></p>
+            </div>
+
             <div class="glass-panel" style="padding: 28px;">
                 <h2 style="font-size: 18px; color: #fff; margin-bottom: 6px;" data-en="Put this button on your own site">Bu butonu kendi sitene ekle</h2>
                 <p class="tip-muted" data-en="Enter your millix address (Tangled Browser or pagado.io). Nothing is stored: the link carries your address.">Millix adresini gir (Tangled Browser ya da pagado.io). Hiçbir şey kaydedilmez: adres linkin içinde taşınır.</p>
@@ -139,6 +146,16 @@
                 navigator.clipboard.writeText(addr).then(done, done);
             } else { done(); }
             window.open(SWAPLAND, '_blank', 'noopener');
+        };
+    }
+
+    if (custom) {
+        $('usdcCard').style.display = 'none';
+    } else {
+        $('usdcCopy').onclick = function () {
+            var a = $('usdcAddr').textContent;
+            var ok = function () { $('usdcCopy').textContent = en() ? 'Copied' : 'Kopyalandı'; };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(a).then(ok, function () {});
         };
     }
 
