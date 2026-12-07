@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millix ile destek ol · Neron Studio</title>
+    <meta name="description" content="Kart ya da PayPal ile millix gönder. Kripto cüzdanı gerekmez.">
+    <link rel="stylesheet" href="../assets/css/github.css">
+    <link rel="icon" type="image/png" href="https://github.com/neronalp.png">
+<script src="../assets/js/lang.js"></script>
+<style>
+    .tip-wrap { max-width: 640px; width: 100%; margin: 40px auto; padding: 0 20px; flex: 1; }
+    .tip-addr { display: flex; gap: 8px; align-items: stretch; margin: 14px 0 6px; }
+    .tip-addr code { flex: 1; font-family: var(--font-mono); font-size: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(2, 6, 23, 0.5); color: var(--color-fg-default); overflow-wrap: anywhere; }
+    .tip-amounts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+    .tip-amounts button { cursor: pointer; font: inherit; }
+    .tip-amounts button[aria-pressed="true"] { background: var(--orange-primary); border-color: var(--orange-primary); color: #fff; }
+    .tip-est { font-size: 15px; min-height: 24px; margin-bottom: 18px; color: var(--color-fg-default); }
+    .tip-muted { font-size: 13px; color: var(--color-fg-muted); line-height: 1.7; }
+    .tip-steps { margin: 6px 0 0 18px; font-size: 13px; color: var(--color-fg-muted); line-height: 1.8; }
+    .tip-field { display: block; font-size: 13px; color: var(--color-fg-muted); margin: 12px 0 4px; }
+    .tip-input { width: 100%; font: inherit; font-size: 13px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(2, 6, 23, 0.5); color: var(--color-fg-default); }
+    textarea.tip-input { font-family: var(--font-mono); font-size: 12px; height: 64px; resize: vertical; }
+    #tipGo { width: 100%; cursor: pointer; font: inherit; font-weight: 600; }
+    #tipDone { display: none; margin-top: 12px; font-size: 13px; color: var(--color-success); }
+</style>
+</head>
+<body>
+
+    <div class="ambient-glow-wrap">
+        <div class="ambient-orb orb-navy"></div>
+        <div class="ambient-orb orb-orange"></div>
+        <div class="ambient-orb orb-ember"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <div class="app-wrapper">
+
+        <header class="gh-header">
+            <div class="gh-header-left">
+                <div style="font-weight: 600; font-size: 14px; color: var(--color-fg-default);">
+                    <a href="../index.html" style="color: var(--orange-primary); text-decoration: none;">neronalp</a> / <span>tip</span>
+                </div>
+            </div>
+            <div class="gh-header-right" style="display: flex; gap: 8px;">
+                <button type="button" class="btn-pill lang-toggle" onclick="toggleLang()">EN</button>
+                <a href="../index.html" class="btn-pill" data-en="← Back to home">← Ana Vitrine Dön</a>
+            </div>
+        </header>
+
+        <div class="tip-wrap">
+
+            <div class="glass-panel" style="padding: 32px 28px; margin-bottom: 24px;" id="tipCard">
+                <h1 id="tipTitle" style="font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 6px;" data-en="Support with millix">Millix ile destek ol</h1>
+                <p id="tipNote" class="tip-muted" style="margin-bottom: 4px;"></p>
+                <p class="tip-muted" data-en="No crypto wallet needed: pay with PayPal or card on Swapland and the millix goes straight to this address.">Kripto cüzdanı gerekmez: Swapland'de PayPal ya da kartla ödersin, millix doğrudan bu adrese gider.</p>
+
+                <div class="tip-addr"><code id="tipAddr"></code></div>
+
+                <div class="tip-amounts" id="tipAmounts"></div>
+                <div class="tip-est" id="tipEst"></div>
+
+                <button type="button" id="tipGo" class="btn-glass-primary" data-en="Pay on Swapland ↗">Swapland'de öde ↗</button>
+                <div id="tipDone" data-en="Address copied. On Swapland choose &lt;b&gt;Send to my Millix wallet&lt;/b&gt;, paste it (Ctrl+V / long press) and pay.">Adres kopyalandı. Swapland'de <b>Send to my Millix wallet</b> seç, adresi yapıştır (Ctrl+V / uzun bas) ve öde.</div>
+
+                <ol class="tip-steps">
+                    <li data-en="The button copies the address and opens Swapland.">Buton adresi kopyalar ve Swapland'i açar.</li>
+                    <li data-en="Pick the same amount, choose &lt;b&gt;Send to my Millix wallet&lt;/b&gt; and paste.">Aynı tutarı seç, <b>Send to my Millix wallet</b> seçip yapıştır.</li>
+                    <li data-en="Pay with PayPal or card. Delivery usually takes about an hour.">PayPal ya da kartla öde. Teslimat genelde bir saat kadar sürer.</li>
+                </ol>
+                <p class="tip-muted" style="margin-top: 14px;" data-en="Swapland is run by members of the millix foundation. This page never sees your payment; amounts are reference estimates from Swapland.">Swapland, millix vakfı üyelerince işletilir. Bu sayfa ödemeni görmez; tutarlar Swapland'den alınan tahmini değerlerdir.</p>
+            </div>
+
+            <div class="glass-panel" style="padding: 28px;">
+                <h2 style="font-size: 18px; color: #fff; margin-bottom: 6px;" data-en="Put this button on your own site">Bu butonu kendi sitene ekle</h2>
+                <p class="tip-muted" data-en="Enter your millix address (Tangled Browser or pagado.io). Nothing is stored: the link carries your address.">Millix adresini gir (Tangled Browser ya da pagado.io). Hiçbir şey kaydedilmez: adres linkin içinde taşınır.</p>
+                <label class="tip-field" for="gAddr" data-en="Millix address">Millix adresi</label>
+                <input class="tip-input" id="gAddr" autocomplete="off" spellcheck="false">
+                <label class="tip-field" for="gName" data-en="Name (optional)">İsim (isteğe bağlı)</label>
+                <input class="tip-input" id="gName" maxlength="40">
+                <label class="tip-field" for="gNote" data-en="Short note (optional)">Kısa not (isteğe bağlı)</label>
+                <input class="tip-input" id="gNote" maxlength="120">
+                <p id="gErr" class="tip-muted" style="display:none; color:#f87171; margin-top:8px;" data-en="That does not look like a millix address.">Bu bir millix adresine benzemiyor.</p>
+                <div id="gOut" style="display:none;">
+                    <label class="tip-field" data-en="Link">Link</label>
+                    <textarea class="tip-input" id="gLink" readonly></textarea>
+                    <label class="tip-field" data-en="GitHub README (Markdown)">GitHub README (Markdown)</label>
+                    <textarea class="tip-input" id="gMd" readonly></textarea>
+                    <label class="tip-field" data-en="Website (HTML)">Web sitesi (HTML)</label>
+                    <textarea class="tip-input" id="gHtml" readonly></textarea>
+                    <p style="margin-top: 12px;"><img src="badge.svg" alt="Tip me in millix" height="32"></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<script>
+(function () {
+    // Neron Studio's own millix address: shown when the link carries no ?to=
+    var OWN_ADDRESS = '1ASCrkpwMzTjrtbpDcnBRyLHw1C4evEiaw0a015WcdWwYqGyRGdp3BmWc7rEyADG1h8UQot';
+    var API = 'https://swapland.io/wp-json/swapland-dashboard/v1/estimate?usd_cents=';
+    var SWAPLAND = 'https://swapland.io/';
+    var AMOUNTS = [10, 20, 50, 100];
+    var ADDR_RE = /^[0-9A-Za-z]{20,100}$/;
+    var $ = function (id) { return document.getElementById(id); };
+    var en = function () { return window.__lang === 'en'; };
+    var params = new URLSearchParams(location.search);
+    var to = (params.get('to') || '').trim();
+    var custom = !!to;
+    var addr = custom ? to : OWN_ADDRESS;
+    var usd = AMOUNTS[0];
+
+    if (!ADDR_RE.test(addr)) {
+        $('tipCard').style.display = 'none';
+    } else {
+        var name = (params.get('name') || '').slice(0, 40);
+        var note = (params.get('note') || '').slice(0, 120);
+        if (custom && name) {
+            $('tipTitle').removeAttribute('data-en');
+            $('tipTitle').textContent = name + ' · millix';
+        }
+        if (custom) $('tipNote').textContent = note;
+        $('tipAddr').textContent = addr;
+        AMOUNTS.forEach(function (v, i) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'btn-pill'; b.textContent = '$' + v;
+            b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+            b.onclick = function () {
+                Array.prototype.forEach.call($('tipAmounts').children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+                b.setAttribute('aria-pressed', 'true'); usd = v; estimate();
+            };
+            $('tipAmounts').appendChild(b);
+        });
+        estimate();
+        $('tipGo').onclick = function () {
+            var done = function () { $('tipDone').style.display = 'block'; };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(addr).then(done, done);
+            } else { done(); }
+            window.open(SWAPLAND, '_blank', 'noopener');
+        };
+    }
+
+    function estimate() {
+        $('tipEst').textContent = '…';
+        fetch(API + usd * 100, { headers: { Accept: 'application/json' } })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (d) {
+                var mlx = Number(d.estimated_mlx).toLocaleString(en() ? 'en-US' : 'tr-TR');
+                var total = (Number(d.total_usd_cents) / 100).toFixed(2);
+                var fee = (Number(d.fee_usd_cents) / 100).toFixed(2);
+                $('tipEst').innerHTML = en()
+                    ? '≈ <b>' + mlx + ' MLX</b> · you pay about $' + total + ' (incl. $' + fee + ' fee)'
+                    : '≈ <b>' + mlx + ' MLX</b> · ödeyeceğin yaklaşık $' + total + ' ($' + fee + ' ücret dahil)';
+            })
+            .catch(function () {
+                $('tipEst').textContent = en() ? 'Live rate unavailable; Swapland shows the final amount.' : 'Canlı kur alınamadı; son tutarı Swapland gösterir.';
+            });
+    }
+
+    function build() {
+        var a = $('gAddr').value.trim();
+        $('gErr').style.display = a && !ADDR_RE.test(a) ? 'block' : 'none';
+        if (!a || !ADDR_RE.test(a)) { $('gOut').style.display = 'none'; return; }
+        var q = new URLSearchParams({ to: a });
+        if ($('gName').value.trim()) q.set('name', $('gName').value.trim());
+        if ($('gNote').value.trim()) q.set('note', $('gNote').value.trim());
+        var base = 'https://neronalp.github.io/tip/';
+        var link = base + '?' + q.toString();
+        $('gLink').value = link;
+        $('gMd').value = '[![Tip me in millix](' + base + 'badge.svg)](' + link + ')';
+        $('gHtml').value = '<a href="' + link + '" target="_blank" rel="noopener"><img src="' + base + 'badge.svg" alt="Tip me in millix" height="32"></a>';
+        $('gOut').style.display = 'block';
+    }
+    ['gAddr', 'gName', 'gNote'].forEach(function (id) { $(id).addEventListener('input', build); });
+    document.querySelector('.lang-toggle').addEventListener('click', function () { if ($('tipCard').style.display !== 'none') estimate(); });
+})();
+</script>
+</body>
+</html>
