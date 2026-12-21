@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neron Studio Games</title>
+<link rel="icon" type="image/png" href="../assets/icons/finbloom.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: radial-gradient(circle at 20% 0%, #23345c 0%, #0b1020 60%); color: #eef2ff; }
+  main { max-width: 440px; margin: 0 auto; padding: 32px 18px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; text-align: center; }
+  p.sub { margin: 0 0 22px; text-align: center; color: #aab4d4; font-size: 14px; }
+  a.game { display: flex; align-items: center; gap: 14px; padding: 12px 14px; margin-bottom: 12px; border-radius: 16px;
+           background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); color: inherit; text-decoration: none; }
+  a.game:active { transform: scale(.98); }
+  a.game img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+  .name { font-weight: 600; font-size: 16px; }
+  .desc { font-size: 13px; color: #aab4d4; margin-top: 2px; }
+  .play { margin-left: auto; font-size: 13px; font-weight: 600; color: #0b1020; background: #8be28b; border-radius: 999px; padding: 6px 12px; flex: none; }
+  footer { text-align: center; font-size: 12px; color: #7b86a8; margin-top: 20px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Neron Studio</h1>
+  <p class="sub" data-tr="Ücretsiz oyunlarımız, Google Play'de">Our free games on Google Play</p>
+
+  <a class="game" data-pkg="com.neronalp.bannerage">
+    <img src="../assets/icons/bannerage.png" alt="">
+    <div><div class="name" data-tr="Sancak Çağı">Banner Age</div><div class="desc" data-tr="Ülkeni seç, haritayı fethet">Pick your nation, rule the map</div></div>
+    <span class="play" data-tr="İndir">Get</span>
+  </a>
+  <a class="game" data-pkg="com.neronalp.finbloom">
+    <img src="../assets/icons/finbloom.png" alt="">
+    <div><div class="name">Finbloom</div><div class="desc" data-tr="Rahatlatıcı akvaryum, sürpriz yumurtalar">Cozy aquarium, surprise eggs</div></div>
+    <span class="play" data-tr="İndir">Get</span>
+  </a>
+  <a class="game" data-pkg="com.neronalp.yildizocagi">
+    <img src="../assets/icons/yildizocagi.png" alt="">
+    <div><div class="name" data-tr="Yıldız Ocağı">Star Forge</div><div class="desc" data-tr="Birleştir, nova zincirini yakala">Merge and chain the nova</div></div>
+    <span class="play" data-tr="İndir">Get</span>
+  </a>
+  <a class="game" data-pkg="com.neronalp.bambublocks">
+    <img src="../assets/icons/bambublocks.png" alt="">
+    <div><div class="name">Bambu Blocks</div><div class="desc" data-tr="Sakin blok bulmacası">Relaxing block puzzle</div></div>
+    <span class="play" data-tr="İndir">Get</span>
+  </a>
+  <a class="game" data-pkg="com.neronalp.lampyra">
+    <img src="../assets/icons/lampyra.png" alt="">
+    <div><div class="name">Lampyra</div><div class="desc" data-tr="Ateş böceğini gecede uçur">Fly a firefly through the night</div></div>
+    <span class="play" data-tr="İndir">Get</span>
+  </a>
+
+  <footer><a href="../">neronalp.github.io</a></footer>
+</main>
+<script>
+  // ?k=tiktok gibi bir kaynak, Play linkine utm_source olarak eklenir; Play Console edinme raporunda görünür.
+  var q = new URLSearchParams(location.search);
+  var src = (q.get('k') || 'site').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30) || 'site';
+  var camp = (q.get('c') || 'bio').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'bio';
+  var ref = encodeURIComponent('utm_source=' + src + '&utm_medium=social&utm_campaign=' + camp);
+  document.querySelectorAll('a.game').forEach(function (a) {
+    a.href = 'https://play.google.com/store/apps/details?id=' + a.dataset.pkg + '&referrer=' + ref;
+  });
+  if ((navigator.language || '').toLowerCase().indexOf('tr') === 0) {
+    document.documentElement.lang = 'tr';
+    document.querySelectorAll('[data-tr]').forEach(function (el) { el.textContent = el.dataset.tr; });
+  }
+</script>
+</body>
+</html>
